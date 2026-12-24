@@ -68,7 +68,13 @@ const ChatWidget: React.FC = () => {
 
     try {
       // Send request to backend API
-      const response = await fetch('https://physcial-ai-and-humanoid-robotics-course-book-production.up.railway.app/api/chat', {
+            // Send request to backend API
+            const API_URL =
+            window.location.hostname === 'localhost'
+              ? 'http://127.0.0.1:8000'
+              : 'https://physcial-ai-and-humanoid-robotics-course-book-production.up.railway.app';
+    
+          const response = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
